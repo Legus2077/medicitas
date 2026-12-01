@@ -1,0 +1,97 @@
+<section class="card shadow-sm p-4">
+  <div class="mb-3">
+    <h2 class="h5 mb-1">{{ editando ? 'Editar cita' : 'Registrar nueva cita' }}</h2>
+    <small class="text-muted">
+      {{ editando ? 'Actualiza los datos de la cita agendada.' : 'Completa los datos para programar una atención médica.' }}
+    </small>
+  </div>
+
+  @if (mensaje) { <div class="alert alert-success py-2">{{ mensaje }}</div> }
+  @if (error) { <div class="alert alert-danger py-2">{{ error }}</div> }
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Paciente *</label>
+      <div class="d-flex gap-2">
+        <select class="form-select" [(ngModel)]="modelo.pacienteId">
+          <option [ngValue]="null">-- Seleccione --</option>
+          @for (p of pacientes; track p.id) {
+            <option [ngValue]="p.id">{{ p.nombres }} · {{ p.dni }}</option>
+          }
+        </select>
+        <button type="button" class="btn btn-outline-secondary" (click)="mostrarNuevoPaciente = !mostrarNuevoPaciente">
+          {{ mostrarNuevoPaciente ? 'Cerrar' : 'Nuevo' }}
+        </button>
+      </div>
+    </div>
+
+    @if (mostrarNuevoPaciente) {
+      <div class="col-12">
+        <div class="border rounded p-3 bg-light">
+          <div class="fw-semibold mb-2">Registrar paciente rápido</div>
+          <div class="row g-2">
+            <div class="col-md-3">
+              <input class="form-control" placeholder="DNI (8 dígitos)" [(ngModel)]="nuevoPaciente.dni" maxlength="8">
+            </div>
+            <div class="col-md-4">
+              <input class="form-control" placeholder="Nombres completos" [(ngModel)]="nuevoPaciente.nombres">
+            </div>
+            <div class="col-md-2">
+              <input class="form-control" placeholder="Teléfono" [(ngModel)]="nuevoPaciente.telefono">
+            </div>
+            <div class="col-md-3">
+              <input class="form-control" placeholder="Correo" [(ngModel)]="nuevoPaciente.correo">
+            </div>
+            <div class="col-12">
+              <button type="button" class="btn btn-sm btn-primary" (click)="guardarPacienteRapido()" [disabled]="guardandoPaciente">
+                {{ guardandoPaciente ? 'Guardando...' : 'Guardar paciente' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="col-md-6">
+      <label class="form-label">Médico *</label>
+      <select class="form-select" [(ngModel)]="modelo.medicoId" (ngModelChange)="cargarHorarios()">
+        <option [ngValue]="null">-- Seleccione --</option>
+        @for (m of medicos; track m.id) {
+          <option [ngValue]="m.id">{{ m.nombres }} · {{ m.especialidad.nombre }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Fecha *</label>
+      <input class="form-control" type="date" [(ngModel)]="modelo.fecha" (ngModelChange)="cargarHorarios()">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Hora *</label>
+      @if (horarios.length) {
+        <select class="form-select" [(ngModel)]="modelo.hora">
+          <option value="">-- Horario libre --</option>
+          @for (h of horarios; track h) { <option [value]="h">{{ h }}</option> }
+        </select>
+      } @else {
+        <input class="form-control" type="time" [(ngModel)]="modelo.hora">
+      }
+      <small class="text-muted">Selecciona médico y fecha para ver horarios disponibles.</small>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Estado</label>
+      <select class="form-select" [(ngModel)]="modelo.estado">
+        @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
+      </select>
+    </div>
+    <div class="col-12">
+      <label class="form-label">Motivo</label>
+      <input class="form-control" [(ngModel)]="modelo.motivo" maxlength="150">
+    </div>
+    <div class="col-12 d-flex gap-2">
+      <button class="btn btn-primary" (click)="guardar()">{{ editando ? 'Actualizar cita' : 'Guardar cita' }}</button>
+      @if (editando) {
+        <button type="button" class="btn btn-outline-secondary" (click)="cancelarEdicion()">Cancelar</button>
+      }
+    </div>
+  </div>
+</section>

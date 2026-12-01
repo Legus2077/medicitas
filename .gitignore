@@ -1,0 +1,43 @@
+# Dependencias y builds
+node_modules/
+dist/
+.angular/
+target/
+build/
+out/
+bin/
+obj/
+
+# Logs y temporales
+*.log
+npm-debug.log*
+yarn-error.log*
+*.tmp
+*.temp
+
+# Java
+*.class
+hs_err_pid*
+replay_pid*
+
+# JARs: ignorar builds, pero conservar el driver JDBC del módulo JSP
+*.jar
+!clinica-jsp/web/WEB-INF/lib/*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Configuración local sensible (si se agrega en el futuro)
+application-local.properties
+*.env
+.env

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MediCitas | Administración</title>
+    <link th:href="@{/vendor/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragmentos :: nav}"></div>
+<div class="container pb-5">
+    <div class="p-4 mb-4 bg-white rounded-3 border">
+        <h1 class="h3">Panel de administración</h1>
+        <p class="text-muted mb-0">Gestiona especialidades, médicos, pacientes y citas desde un solo lugar.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card p-3"><small class="text-muted">Especialidades</small>
+                <div class="h3 mb-0" th:text="${totalEspecialidades}">0</div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card p-3"><small class="text-muted">Médicos</small>
+                <div class="h3 mb-0" th:text="${totalMedicos}">0</div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card p-3"><small class="text-muted">Pacientes</small>
+                <div class="h3 mb-0" th:text="${totalPacientes}">0</div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card p-3"><small class="text-muted">Citas</small>
+                <div class="h3 mb-0" th:text="${totalCitas}">0</div></div>
+        </div>
+    </div>
+
+    <h2 class="h5">Últimas citas</h2>
+    <table class="table table-bordered bg-white">
+        <thead class="table-light">
+        <tr><th>ID</th><th>Paciente</th><th>Médico</th><th>Fecha</th><th>Hora</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${ultimasCitas}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.paciente.nombres}"></td>
+            <td th:text="${c.medico.nombres}"></td>
+            <td th:text="${c.fecha}"></td>
+            <td th:text="${c.horaCorta}"></td>
+            <td th:text="${c.estado}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

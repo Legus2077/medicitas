@@ -1,0 +1,26 @@
+<nav class="navbar navbar-dark bg-primary mb-4">
+  <div class="container">
+    <span class="navbar-brand mb-0 h1">MediCitas</span>
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm" [class.btn-light]="vista === 'lista'"
+              [class.btn-outline-light]="vista !== 'lista'" (click)="vista = 'lista'; citaEditar = null">
+        Agenda de citas
+      </button>
+      <button class="btn btn-sm" [class.btn-light]="vista === 'nueva'"
+              [class.btn-outline-light]="vista !== 'nueva'" (click)="nueva()">
+        {{ citaEditar ? 'Editar cita' : 'Registrar cita' }}
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="container pb-5">
+  @if (vista === 'lista') {
+    <app-lista-citas (editar)="editar($event)" />
+  } @else {
+    <app-nueva-cita [citaEditar]="citaEditar" (guardado)="alGuardar()" (cancelar)="alGuardar()" />
+  }
+  <p class="text-muted small mt-4 mb-0">
+    Portal de atención para consulta y registro de citas médicas.
+  </p>
+</main>

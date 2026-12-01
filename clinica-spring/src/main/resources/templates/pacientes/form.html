@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><title>Paciente</title>
+    <link th:href="@{/vendor/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragmentos :: nav}"></div>
+<div class="container pb-5">
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <h2 class="h4" th:text="${registro.id == null ? 'Nuevo paciente' : 'Editar paciente'}"></h2>
+    <form th:action="@{/pacientes/guardar}" method="post" class="card p-4 bg-white" style="max-width:600px">
+        <input type="hidden" name="id" th:value="${registro.id}">
+        <div class="mb-3">
+            <label class="form-label">DNI *</label>
+            <input class="form-control" name="dni" required maxlength="8" pattern="\d{8}"
+                   th:value="${registro.dni}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nombres *</label>
+            <input class="form-control" name="nombres" required maxlength="100" th:value="${registro.nombres}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input class="form-control" name="telefono" maxlength="15" th:value="${registro.telefono}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input class="form-control" type="email" name="correo" maxlength="100" th:value="${registro.correo}">
+        </div>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn btn-secondary" th:href="@{/pacientes}">Cancelar</a>
+    </form>
+</div>
+<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

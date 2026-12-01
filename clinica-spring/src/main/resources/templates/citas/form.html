@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><title>Cita</title>
+    <link th:href="@{/vendor/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragmentos :: nav}"></div>
+<div class="container pb-5">
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <h2 class="h4" th:text="${registro.id == null ? 'Nueva cita' : 'Editar cita'}"></h2>
+
+    <form th:action="@{/citas/guardar}" method="post" class="card p-4 bg-white" style="max-width:650px">
+        <input type="hidden" name="id" th:value="${registro.id}">
+
+        <div class="mb-3">
+            <label class="form-label">Paciente *</label>
+            <select class="form-select" name="pacienteId" required>
+                <option value="">-- Seleccione --</option>
+                <option th:each="p : ${pacientes}" th:value="${p.id}" th:text="${p.nombres + ' · ' + p.dni}"
+                        th:selected="${registro.paciente != null and registro.paciente.id == p.id}"></option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Médico *</label>
+            <select class="form-select" name="medicoId" id="medicoId" required>
+                <option value="">-- Seleccione --</option>
+                <option th:each="m : ${medicos}" th:value="${m.id}" th:text="${m.nombres + ' · ' + m.cmp}"
+                        th:selected="${registro.medico != null and registro.medico.id == m.id}"></option>
+            </select>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Fecha *</label>
+                <input class="form-control" type="date" name="fecha" id="fecha" required
+                       th:value="${registro.fecha}">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Hora *</label>
+                <input class="form-control" type="time" name="hora" id="hora" required
+                       th:value="${registro.horaCorta}">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <button type="button" class="btn btn-sm btn-outline-info" id="verHorarios">Ver horarios libres</button>
+            <div id="horarios" class="mt-2 small text-muted"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <select class="form-select" name="estado">
+                <option th:each="e : ${T(pe.edu.clinica.spring.modelo.EstadoCita).values()}"
+                        th:value="${e}" th:text="${e}"
+                        th:selected="${registro.estado != null and registro.estado == e}"></option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Motivo</label>
+            <input class="form-control" name="motivo" maxlength="150" th:value="${registro.motivo}">
+        </div>
+
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn btn-secondary" th:href="@{/citas}">Cancelar</a>
+    </form>
+</div>
+
+<script th:src="@{/vendor/jquery.min.js}"></script>
+<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
+<script>
+    $(function () {
+        $('#verHorarios').on('click', function () {
+            var medicoId = $('#medicoId').val();
+            var fecha = $('#fecha').val();
+            if (!medicoId || !fecha) {
+                $('#horarios').text('Seleccione médico y fecha primero.');
+                return;
+            }
+            $('#horarios').text('Consultando...');
+            $.getJSON('/api/horarios', { medicoId: medicoId, fecha: fecha }, function (data) {
+                $('#horarios').html('<strong>Horarios libres:</strong> ' +
+                    (data.length ? data.join(' · ') : 'No hay horarios disponibles.'));
+            }).fail(function () {
+                $('#horarios').text('No se pudo consultar la agenda.');
+            });
+        });
+    });
+</script>
+</body>
+</html>

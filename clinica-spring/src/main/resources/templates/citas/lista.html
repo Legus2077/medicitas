@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><title>Citas</title>
+    <link th:href="@{/vendor/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragmentos :: nav}"></div>
+<div class="container pb-5">
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Citas</h2>
+        <div>
+            <a th:href="@{/reportes/citas/pdf}" class="btn btn-outline-danger btn-sm">Descargar PDF</a>
+            <a th:href="@{/reportes/citas/excel}" class="btn btn-outline-success btn-sm">Descargar Excel</a>
+            <a th:href="@{/citas/nuevo}" class="btn btn-success btn-sm">Nueva cita</a>
+        </div>
+    </div>
+    <table class="table table-bordered table-hover bg-white">
+        <thead class="table-light">
+        <tr><th>ID</th><th>Paciente</th><th>Médico</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Motivo</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${lista}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.paciente.nombres}"></td>
+            <td th:text="${c.medico.nombres}"></td>
+            <td th:text="${c.fecha}"></td>
+            <td th:text="${c.horaCorta}"></td>
+            <td th:text="${c.estado}"></td>
+            <td th:text="${c.motivo}"></td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/citas/editar/{id}(id=${c.id})}">Editar</a>
+                <a class="btn btn-sm btn-outline-danger" th:href="@{/citas/eliminar/{id}(id=${c.id})}"
+                   onclick="return confirm('¿Eliminar?')">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
