@@ -1,0 +1,79 @@
+============================================================
+MediCitas - Manual de ejecución
+============================================================
+
+Requisitos
+----------
+- JDK 21
+- MariaDB o MySQL en localhost:3306
+- Apache Tomcat 8.5 (XAMPP) para el módulo JSP
+- Node.js 20.19+ o 22.12+ para Angular
+- Maven (o usar el wrapper incluido en clinica-spring)
+
+1. Base de datos
+----------------
+Desde la carpeta del proyecto:
+
+  mysql -u root < db/schema.sql
+  mysql -u root < db/seed.sql
+
+La configuración por defecto de Spring está en:
+  clinica-spring/src/main/resources/application.properties
+
+Usa el usuario/clave de tu instalación local de MariaDB/MySQL.
+
+2. Módulo JSP / Servlet
+-----------------------
+1. Copiar la carpeta clinica-jsp/web dentro de Tomcat como "clinica".
+2. Compilar las clases:
+
+   cd clinica-jsp
+   powershell -ExecutionPolicy Bypass -File .\build.ps1
+
+3. Abrir en el navegador:
+
+   http://localhost:8080/clinica/
+
+3. Módulo Spring Boot
+---------------------
+  cd clinica-spring
+
+En Windows:
+  .\mvnw.cmd spring-boot:run
+
+En Linux/Mac:
+  ./mvnw spring-boot:run
+
+Abrir:
+  http://localhost:8081/
+
+API REST:
+  http://localhost:8081/api/citas
+
+Reportes:
+  http://localhost:8081/reportes/citas/pdf
+  http://localhost:8081/reportes/citas/excel
+
+4. Módulo Angular
+-----------------
+  cd clinica-angular
+  npm install
+  npm start
+
+Abrir:
+  http://localhost:4200/
+
+Orden recomendado
+-----------------
+1. Iniciar MariaDB/MySQL.
+2. Cargar db/schema.sql y db/seed.sql.
+3. Levantar Spring Boot (puerto 8081).
+4. Levantar Angular (puerto 4200).
+5. El módulo JSP es independiente y corre en Tomcat (puerto 8080).
+
+Notas
+-----
+- Angular consume la API de Spring Boot en http://localhost:8081/api.
+- Los tres módulos usan la misma base de datos "clinica".
+- Si cambias el puerto de Spring, actualiza también la URL de la API en
+  clinica-angular/src/app/servicio/api.service.ts.

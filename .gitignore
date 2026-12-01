@@ -41,3 +41,11 @@ desktop.ini
 application-local.properties
 *.env
 .env
+
+# Documentación y entregables que NO se publican en GitHub
+*.md
+entregables/
+GUIA_UBUNTU.txt
+*.docx
+*.pptx
+~$*
